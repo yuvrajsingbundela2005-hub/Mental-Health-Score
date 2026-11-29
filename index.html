@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mind Signal – Student Mental Health Predictor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- ============ LEFT: FORM ============ -->
+    <section class="left">
+      <div class="card">
+        <header class="intro">
+          <span class="brand"><i></i>Mind Signal</span>
+          <h1>How are your habits shaping your mind?</h1>
+          <p>Answer a few quick questions and our model will read your signal.</p>
+        </header>
+
+        <form id="form" novalidate>
+          <div class="alert" id="alert" role="alert" hidden></div>
+
+          <fieldset class="sec">
+            <h2><span class="n">01</span>About you</h2>
+            <div class="grid g3">
+              <div class="field"><label for="age">Age</label>
+                <input type="number" id="age" name="age" min="10" max="100" step="1" inputmode="numeric" placeholder="e.g. 21" />
+                <p class="hint">10–100</p><p class="err" data-for="age"></p></div>
+              <div class="field"><label for="gender">Gender</label>
+                <select id="gender" name="gender"><option value="" selected disabled>Select</option><option value="Male">Male</option><option value="Female">Female</option></select>
+                <p class="err" data-for="gender"></p></div>
+              <div class="field"><label for="country">Country</label>
+                <input type="text" id="country" name="country" list="countries" placeholder="e.g. India" autocomplete="off" />
+                <datalist id="countries"></datalist>
+                <p class="hint">Not listed? Type it anyway</p><p class="err" data-for="country"></p></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="sec">
+            <h2><span class="n">02</span>Academic &amp; Digital Habits</h2>
+            <div class="grid g2">
+              <div class="field"><label for="academic_level">Academic level</label>
+                <select id="academic_level" name="academic_level"><option value="" selected disabled>Select</option><option value="High School">High School</option><option value="Undergraduate">Undergraduate</option><option value="Graduate">Graduate</option></select>
+                <p class="err" data-for="academic_level"></p></div>
+              <div class="field"><label for="most_used_plateform">Most-used platform</label>
+                <select id="most_used_plateform" name="most_used_plateform"><option value="" selected disabled>Select</option>
+                  <option value="Facebook">Facebook</option><option value="Linkedin">LinkedIn</option>
+                  <!-- leading space is intentional: the API Literal is ' Instagram' -->
+                  <option value=" Instagram">Instagram</option><option value="Snapchat">Snapchat</option><option value="Twitter">Twitter</option>
+                  <option value="Youtube">YouTube</option><option value="TikTok">TikTok</option><option value="Line">Line</option>
+                  <option value="kakaoTalk">KakaoTalk</option><option value="Vkontakte">VKontakte</option><option value="WhatsApp">WhatsApp</option><option value="Wechat">WeChat</option></select>
+                <p class="err" data-for="most_used_plateform"></p></div>
+              <div class="field"><label for="purpose_of_use">Primary purpose</label>
+                <select id="purpose_of_use" name="purpose_of_use"><option value="" selected disabled>Select</option><option value="Networking">Networking</option><option value="Education">Education</option><option value="Entertainment">Entertainment</option><option value="High">High</option></select>
+                <p class="err" data-for="purpose_of_use"></p></div>
+              <div class="field"><label for="avg_daily_usage_hours">Avg. daily screen time</label>
+                <div class="suffix"><input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.5" inputmode="decimal" placeholder="0" /><em>hrs</em></div>
+                <p class="err" data-for="avg_daily_usage_hours"></p></div>
+              <div class="field"><label for="daily_unlocks">Daily phone unlocks</label>
+                <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" inputmode="numeric" placeholder="e.g. 60" />
+                <p class="err" data-for="daily_unlocks"></p></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="sec">
+            <h2><span class="n">03</span>Lifestyle &amp; Stress</h2>
+            <div class="grid g3">
+              <div class="field"><label for="study_hours">Study hours / day</label>
+                <div class="suffix"><input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.5" inputmode="decimal" placeholder="0" /><em>hrs</em></div>
+                <p class="err" data-for="study_hours"></p></div>
+              <div class="field"><label for="physical_actrivity_hours">Physical activity / day</label>
+                <div class="suffix"><input type="number" id="physical_actrivity_hours" name="physical_actrivity_hours" min="0" max="24" step="0.5" inputmode="decimal" placeholder="0" /><em>hrs</em></div>
+                <p class="err" data-for="physical_actrivity_hours"></p></div>
+              <div class="field"><label for="sleep_hours_per_night">Sleep / night</label>
+                <div class="suffix"><input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.5" inputmode="decimal" placeholder="0" /><em>hrs</em></div>
+                <p class="err" data-for="sleep_hours_per_night"></p></div>
+            </div>
+            <div class="field stress"><span class="label" id="sl">Perceived stress level</span>
+              <div class="seg" role="radiogroup" aria-labelledby="sl">
+                <label><input type="radio" name="stress_level" value="Low" /><span>Low</span></label>
+                <label><input type="radio" name="stress_level" value="Medium" /><span>Medium</span></label>
+                <label><input type="radio" name="stress_level" value="High" /><span>High</span></label>
+                <label><input type="radio" name="stress_level" value="Very High" /><span>Very High</span></label>
+              </div>
+              <p class="err" data-for="stress_level"></p></div>
+          </fieldset>
+
+          <button type="submit" class="btn" id="submit"><span class="spin" aria-hidden="true"></span><span id="btntxt">Read my signal</span></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ RIGHT: RESULT PANEL ============ -->
+    <aside class="panel" id="panel" data-state="idle" aria-live="polite">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="inner">
+        <div class="gauge" id="gauge">
+          <svg viewBox="0 0 200 160" aria-hidden="true">
+            <defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="175" y2="0">
+              <stop offset="0" stop-color="#ef5b4c"/><stop offset=".45" stop-color="#f4c542"/><stop offset="1" stop-color="#5fd68a"/></linearGradient></defs>
+            <g id="ticks"></g>
+            <path id="track" class="track" pathLength="100" />
+            <path id="fill" class="fill" pathLength="100" />
+            <circle id="dot" class="dot" r="5.5" />
+          </svg>
+        </div>
+
+        <div class="rings" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        <div class="errmark" aria-hidden="true">!</div>
+
+        <div class="s s-idle"><h3>Your score will appear here</h3><p>Fill in the form and submit to generate a predicted mental health score from 0–10.</p></div>
+        <div class="s s-load"><h3>Reading the signal…</h3><p>Running your habits through the model.</p></div>
+        <div class="s s-error"><h3 id="etitle">Couldn't read the signal</h3><p id="etext"></p><button class="btn light" id="retry" type="button">Try again</button></div>
+        <div class="s s-result">
+          <div class="score"><span id="num">0.00</span><small>/10</small></div>
+          <h3 id="verdict">Signal: strong</h3>
+          <p id="vnote"></p>
+          <button class="btn light" id="again" type="button">Run another read</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
