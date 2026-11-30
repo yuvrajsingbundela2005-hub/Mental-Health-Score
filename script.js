@@ -1,5 +1,5 @@
 /* Mind Signal – frontend for POST http://127.0.0.1:8000/predict */
-const API_URL =  "https://mental-health-score-1-mooz.onrender.com/predict";
+const API_URL =  "https://mental-health-score-1-mocz.onrender.com/predict";
 const TIMEOUT_MS = 90000;
 const SCORE_MAX = 10; // display scale only (0–10, higher = better). Change if your target differs.
 const BANDS = [
